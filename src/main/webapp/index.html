@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f4f9; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .card { background: white; padding: 25px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); text-align: center; width: 300px; }
+        input { width: 80%; padding: 10px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 4px; }
+        button { width: 86%; padding: 10px; background: #007BFF; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+        .result { margin-top: 20px; font-weight: bold; text-align: left; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Weather App</h2>
+    <input type="text" id="cityInput" placeholder="Enter city name (e.g., Hyderabad)">
+    <button onclick="getWeather()">Check Weather</button>
+    
+    <div class="result" id="weatherResult"></div>
+</div>
+
+<script>
+    async function getWeather() {
+        const city = document.getElementById('cityInput').value;
+        const resultDiv = document.getElementById('weatherResult');
+        if (!city) { alert('Please enter a city'); return; }
+
+        resultDiv.innerHTML = "Fetching...";
+
+        try {
+            // Sends the city parameter to your servlet: /weather?city=Name
+            const response = await fetch(`./weather?city=${encodeURIComponent(city)}`);
+            if (!response.ok) throw new Error('City not found');
+            
+            const data = await response.json();
+            
+            resultDiv.innerHTML = `
+                <p><strong>City:</strong> ${data.city}</p>
+                <p><strong>Temperature:</strong> ${data.temp}</p>
+                <p><strong>Humidity:</strong> ${data.humidity}</p>
+            `;
+        } catch (error) {
+            resultDiv.innerHTML = `<span style="color:red;">Error fetching weather data.</span>`;
+        }
+    }
+</script>
+</body>
+</html>
